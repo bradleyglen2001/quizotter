@@ -1,3 +1,4 @@
+/*14Nov2026*/
 <!doctype html>
 <html lang="en">
 <head>
@@ -65,7 +66,10 @@ h2{font-size:22px;margin:40px 0 12px;letter-spacing:-.01em}
 .saved{color:var(--muted);font-size:14px}
 .title-in{width:100%;font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.025em;border:0;border-bottom:3px solid var(--line);background:transparent;padding:6px 0;margin-bottom:16px}
 .title-in:focus{outline:none;border-color:var(--accent)}
-.opts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:20px 0 0;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 18px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.setline{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-size:16px;margin:0 0 10px}
+.actionbar{position:sticky;bottom:0;z-index:5;display:flex;padding:16px 0 12px;margin-top:8px;background:linear-gradient(to top,var(--bg) 72%,transparent)}
+.actionbar .btn{font-size:18px;padding:12px 28px}
 .opt{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
 .opt input{width:18px;height:18px;accent-color:var(--accent);margin:0}
 .opt-group{display:flex;align-items:center;gap:10px}
@@ -89,42 +93,72 @@ h2{font-size:22px;margin:40px 0 12px;letter-spacing:-.01em}
 .bulk summary{cursor:pointer;font-weight:600}
 .bulk textarea{margin:8px 0;color:var(--ink)}
 code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
-@media (max-width:560px){ .qrow{grid-template-columns:1fr auto;padding:12px} .qnum{display:none} }
+@media (max-width:560px){ .qrow{grid-template-columns:1fr auto;padding:12px} .qnum{display:none} .actionbar .btn{width:100%} }
 
 /* preview of a shared quiz */
 .preview{margin-top:10vh}
 .preview .count{color:var(--muted);font-size:19px;margin:0 0 24px}
 .tip{color:var(--muted);font-size:15px;margin-top:28px;max-width:32em}
+/* home: one clear way in */
+.also{color:var(--muted);margin:14px 0 0;font-size:16px}
+.link.inline{padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.sub{color:var(--muted);margin:-6px 0 12px;font-size:15px}
+/* format picker, right on the homepage */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pick{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 14px 18px;border:2px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;transition:border-color .15s,transform .15s}
+.pick:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pick-name{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-top:8px}
+.pick-desc{color:var(--muted);font-size:16px;line-height:1.4}
+.pick-art{height:120px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% -10%, var(--stage-top) 0%, var(--stage) 60%, var(--stage-deep) 100%)}
+/* classic quiz: a stack of question cards, the top one showing "1 / 6" and its revealed answer */
+.pa-stack{position:relative;width:164px;height:98px}
+.pa-stack i{position:absolute;border-radius:6px 6px 0 0;background:rgba(255,255,255,.3)}
+.pa-stack .s2{top:0;left:26px;right:26px;height:12px}
+.pa-stack .s1{top:8px;left:13px;right:13px;height:12px;background:rgba(255,255,255,.55)}
+.pa-stack .card{position:absolute;top:17px;left:0;right:0;bottom:0;background:#fff;border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.pa-stack .n{font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--stage);line-height:1}
+.pa-stack .q{position:static;height:6px;border-radius:3px;background:#C3D6E0;width:104px}
+.pa-stack .q.short{width:70px}
+.pa-stack .ans{position:static;height:16px;width:62px;margin-top:3px;border-radius:4px;background:var(--answer)}
+.pa-board{display:grid;grid-template-columns:repeat(4,32px);gap:4px}
+.pa-board i{height:17px;border-radius:4px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.pa-board i.h{background:rgba(3,40,58,.65)}
+.pa-board b{width:13px;height:4px;border-radius:2px;background:var(--answer)}
 
 /* host stage: sunlight from the surface, deeper water below */
-.stage{position:fixed;inset:0;color:var(--stage-ink);display:grid;grid-template-rows:auto 1fr auto auto;overflow:hidden;overflow:clip;
+/* 100dvh tracks iOS Safari's collapsing toolbar, so the roster never hides behind it */
+.stage{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;color:var(--stage-ink);display:grid;grid-template-rows:auto 1fr auto auto;overflow:hidden;overflow:clip;
   background:radial-gradient(120% 70% at 50% -10%, var(--stage-top) 0%, var(--stage) 55%, var(--stage-deep) 100%);
   padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 .progress{position:absolute;top:0;left:0;height:6px;background:var(--answer);transition:width .3s}
 .bar{display:flex;align-items:center;gap:12px;padding:16px 20px 8px;flex-wrap:wrap}
-.bar .grow{flex:1;font-size:clamp(20px,2.2vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.2;opacity:.95;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .grow{flex:1;font-size:clamp(15px,2.2vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.2;opacity:.95;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sbtn{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);color:var(--stage-ink);border-radius:12px;padding:8px 14px;font-weight:600;cursor:pointer}
 .sbtn:hover{background:rgba(255,255,255,.2)}
 .sbtn.big{padding:12px 24px;font-size:20px}
 .sbtn.reveal{background:var(--answer);color:var(--answer-ink);border-color:var(--answer);min-width:10em}
 .timer{display:flex;align-items:center;gap:6px}
+.narrow-only{display:none}
 .timer .clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;min-width:3.2em;text-align:center;border-radius:10px;padding:4px 8px;background:var(--stage-deep)}
 .timer .clock.low{background:var(--stage-bad)}
 .timer .clock.done{animation:pulse .5s 4 alternate}
 .timer select{background:var(--stage-deep);border:2px solid rgba(255,255,255,.25);border-radius:10px;padding:6px;color:var(--stage-ink)}
 @keyframes pulse{to{transform:scale(1.15)}}
 
-.stage-main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6vw;text-align:center;gap:3.5vh;min-height:0}
-.qtag{font-weight:800;font-size:clamp(18px,2.2vw,28px);background:var(--stage-ink);color:var(--stage);border-radius:999px;padding:4px 20px;transform:rotate(-3deg)}
-.qtext{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;max-width:22em;text-wrap:balance}
-.qtext.xl{font-size:clamp(32px,5.2vw,76px)}
-.qtext.l{font-size:clamp(26px,4vw,54px)}
-.qtext.m{font-size:clamp(21px,2.8vw,38px);line-height:1.2}
-.answer{min-height:3em;display:grid;place-items:center;padding:14px 32px;border-radius:20px;font-size:clamp(24px,3.4vw,46px);font-weight:800;max-width:90%}
+.stage-main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6vw;text-align:center;gap:clamp(10px,3vh,30px);min-height:0;overflow:auto}
+.qtag{font-weight:800;font-size:clamp(14px,2.2vw,28px);background:var(--stage-ink);color:var(--stage);border-radius:999px;padding:4px 20px;transform:rotate(-3deg)}
+.qtext{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;max-width:22em;text-wrap:balance;white-space:pre-line}
+.qtext.lines{line-height:1.25;text-wrap:wrap}
+/* --fit shrinks everything on the stage together when a tall clue would not otherwise fit */
+.qtext.xl{font-size:calc(clamp(26px,5.2vw,76px) * var(--fit,1))}
+.qtext.l{font-size:calc(clamp(22px,4vw,54px) * var(--fit,1))}
+.qtext.m{font-size:calc(clamp(18px,2.8vw,38px) * var(--fit,1));line-height:1.2}
+.answer{min-height:3em;display:grid;place-items:center;padding:14px 32px;border-radius:20px;font-size:calc(clamp(20px,3.4vw,46px) * var(--fit,1));font-weight:800;max-width:90%}
 .answer.hidden{border:3px dashed rgba(255,255,255,.35);color:rgba(255,255,255,.6);font-size:clamp(16px,1.8vw,22px);font-weight:600}
 .answer.shown{background:var(--answer);color:var(--answer-ink);animation:flip .5s cubic-bezier(.3,1.5,.5,1);white-space:pre-line}
-.answer.multi{font-size:clamp(18px,2.3vw,30px);line-height:1.3;padding:16px 36px}
-.note{font-size:clamp(15px,1.6vw,20px);opacity:.85;max-width:36em;margin:-1.5vh 0 0}
+.answer.multi{font-size:calc(clamp(16px,2.3vw,30px) * var(--fit,1));line-height:1.3;padding:16px 36px}
+.note{font-size:calc(clamp(15px,1.6vw,20px) * var(--fit,1));opacity:.85;max-width:36em;margin:-1.5vh 0 0}
 @keyframes flip{from{transform:perspective(600px) rotateX(90deg) scale(.8)}to{transform:none}}
 .controls{display:flex;justify-content:center;gap:12px;padding:10px 20px 6px;flex-wrap:wrap}
 .keys{text-align:center;font-size:13px;opacity:.6;padding:0 20px 10px}
@@ -160,9 +194,9 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .pcard.empty{cursor:pointer;flex:0 0 56px;min-width:56px;background:transparent;border:2px dashed rgba(255,255,255,.16);color:rgba(255,255,255,.4);font-size:26px;justify-content:center;min-height:110px;padding:0}
 .pcard.empty:hover{border-color:rgba(255,255,255,.45);color:rgba(255,255,255,.8)}
 
-.end h1{font-size:clamp(40px,7vw,96px);margin:0;letter-spacing:-.03em;line-height:1}
+.end h1{font-size:calc(clamp(40px,7vw,96px) * var(--fit,1));margin:0;letter-spacing:-.03em;line-height:1}
 .board{list-style:none;padding:0;margin:0;min-width:min(520px,90vw);text-align:left}
-.board li{display:flex;justify-content:space-between;gap:16px;font-size:clamp(18px,2.4vw,32px);font-weight:600;padding:6px 18px;border-radius:14px}
+.board li{display:flex;justify-content:space-between;gap:16px;font-size:calc(clamp(18px,2.4vw,32px) * var(--fit,1));font-weight:600;padding:.2em .55em;line-height:1.25;border-radius:14px}
 .board li:first-child{background:var(--answer);color:var(--answer-ink);font-weight:800}
 
 .wrap.wide{max-width:1120px}
@@ -211,7 +245,73 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .modal textarea{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;resize:vertical;font-size:14px;word-break:break-all}
 .modal .row{justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:100;max-width:90vw}
-@media (max-width:640px){ .keys{display:none} .sbtn.big{padding:10px 16px;font-size:17px} .roster{flex-wrap:wrap} .pcard{flex-basis:96px;min-width:88px} .pa{width:72px;height:60px;margin-top:-30px;font-size:52px} .roster{padding-top:52px;row-gap:46px} .crown{font-size:24px;top:-14px} }
+/* phones: shrink the chrome so the question keeps the room, and keep the roster to one scrolling row */
+@media (max-width:640px){
+  .keys{display:none}
+  .bar{padding:8px 10px 4px;gap:8px}
+  .sbtn{padding:8px 12px;font-size:14px;border-radius:10px}
+  .sbtn.big{padding:9px 16px;font-size:16px}
+  .sbtn.reveal{min-width:8em}
+  .timer{gap:4px}
+  .timer .clock{font-size:16px;min-width:2.9em;padding:3px 6px}
+  .timer select{display:none}   /* timer length is a quiz setting; the room matters more here */
+  .wide-only{display:none}
+  .narrow-only{display:inline}
+  .controls{padding:8px 12px 4px;gap:8px}
+  .stage-main{padding:0 4vw}
+  .roster{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;gap:6px;padding:30px 10px 10px}
+  .pcard{flex:0 0 80px;min-width:80px;padding:0 4px 6px;border-radius:12px;gap:2px}
+  .pa{width:60px;height:46px;margin-top:-24px;font-size:40px}
+  .pn{font-size:12px;padding:3px 9px;border-radius:11px;
+    background:linear-gradient(90deg,#E8544E 0 5px,#FFFFFF 5px calc(100% - 5px),#E8544E calc(100% - 5px))}
+  .ps{gap:5px}
+  .ps b{font-size:18px}
+  .pm{width:22px;height:22px;font-size:14px}
+  .pk{top:3px;left:6px;font-size:10px}
+  .crown{font-size:19px;top:-10px}
+  .pcard.empty{flex:0 0 44px;min-width:44px;min-height:92px;font-size:20px}
+}
+/* short screens, above all a phone turned sideways: give the board and clue the room */
+@media (max-height:520px){
+  .keys{display:none}
+  .bar{padding:6px 10px 2px;gap:8px}
+  .controls{padding:6px 12px 2px;gap:8px}
+  .grid{gap:5px;padding-bottom:2px}
+  .grid .cat{padding:4px 6px;font-size:clamp(11px,1.5vw,18px)}
+  .tile{min-height:26px;font-size:clamp(15px,2.6vw,34px);border-radius:9px}
+  /* players become compact pills, so the board and clue keep the height */
+  .roster{padding:12px 10px 6px;gap:6px}
+  .pcard{flex:0 0 auto;min-width:0;flex-direction:row;align-items:center;gap:7px;padding:4px 10px 4px 6px;border-radius:999px}
+  .pa{width:32px;height:32px;margin-top:0;font-size:24px}
+  .pn{font-size:11px;padding:2px 7px;min-height:0;-webkit-line-clamp:1;max-width:84px;border-radius:9px}
+  .ps{gap:4px}
+  .ps b{font-size:15px}
+  .pm{width:18px;height:18px;font-size:12px}
+  .pk{display:none}
+  .crown{font-size:13px;top:-7px;left:17px}
+  .pcard.empty{flex:0 0 auto;min-width:0;min-height:0;padding:6px 14px;font-size:16px;border-radius:999px}
+  .pcard.editing{flex-direction:column;gap:2px;border-radius:12px;padding:4px 6px 6px}
+  .pedit button{font-size:10px}
+}
+/* a short, wide screen has no room to stack ten names, so the leaderboard runs in two columns */
+@media (max-height:520px) and (min-width:560px){
+  .board{columns:2;column-gap:18px;width:min(760px,94vw)}
+  .board li{break-inside:avoid}
+}
+/* the very shortest windows, such as a wide phone in landscape with browser chrome showing */
+@media (max-height:365px){
+  .bar{padding:4px 8px 2px}
+  .sbtn{padding:5px 9px;font-size:13px}
+  .sbtn.big{padding:6px 12px;font-size:14px}
+  .controls{padding:4px 10px 2px}
+  .grid{gap:4px}
+  .grid .cat{padding:2px 4px;font-size:11px;line-height:1.05}
+  .tile{min-height:20px;font-size:clamp(13px,2.2vw,26px);border-radius:7px}
+  .roster{padding:10px 8px 4px;gap:5px}
+  .pa{width:28px;height:28px;font-size:20px}
+  .ps b{font-size:13px}
+  .crown{font-size:11px;top:-6px;left:15px}
+}
 @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
 </style>
 </head>
@@ -296,15 +396,16 @@ function upsert(quiz){
 function removeQuiz(id){ saveAll(loadAll().filter(x => x.id !== id)); }
 
 /* ---------- quiz format ---------- */
-// answers can run up to 5 lines
-const MAX_ANSWER_LINES = 5;
-const capLines = s => s.split('\n').slice(0, MAX_ANSWER_LINES).join('\n');
-const lineCount = s => Math.min(MAX_ANSWER_LINES, Math.max(1, s.split('\n').length));
+// questions, clues and answers can each run up to 5 lines
+const MAX_LINES = 5;
+const capLines = s => s.split('\n').slice(0, MAX_LINES).join('\n');
+const lineCount = s => Math.min(MAX_LINES, Math.max(1, s.split('\n').length));
+const unescapeNL = s => String(s ?? '').replace(/\\n/g, '\n');
 const TIMER_CHOICES = [10, 15, 20, 30, 45, 60, 90, 120];
 const DEFAULT_VALUES = [100, 200, 300, 400, 500];
 const blankClue = () => ({ q: '', a: '', note: '' });
 const toClue = x => { const o = Array.isArray(x) ? { q: x[0], a: x[1], note: x[2] } : (x || {});
-  return { q: String(o.q ?? o.question ?? ''), a: capLines(String(o.a ?? o.answer ?? '')), note: String(o.note ?? '') }; };
+  return { q: capLines(String(o.q ?? o.question ?? '')), a: capLines(String(o.a ?? o.answer ?? '')), note: String(o.note ?? '') }; };
 
 // optional features, each quiz has its own: format, timer, keep score, and $ or points on boards
 function normSettings(s){
@@ -383,17 +484,21 @@ async function decodeQuiz(code){
   return normalize(JSON.parse(new TextDecoder().decode(bytes)));
 }
 async function pasteCode(){
-  const raw = await modal({ text: 'Paste a quiz code or share link', field: 'edit', ok: 'Open quiz' });
+  const raw = await modal({ text: 'Paste the link or quiz code you were sent', field: 'edit', ok: 'Open quiz' });
   if (!raw || !raw.trim()) return;
   const str = raw.trim(), code = str.includes('#q=') ? str.split('#q=')[1] : str;
-  try { showPreview(await decodeQuiz(code)); }
-  catch { toast('That code is incomplete. Copy the whole code and try again.'); }
+  try {
+    const quiz = await decodeQuiz(code);
+    // a shared quiz opens straight into host mode; Exit leads to its quiz page
+    return clueCount(quiz) ? showHost(quiz, () => showPreview(quiz)) : showPreview(quiz);
+  }
+  catch { toast('That didn’t open a quiz. Copy the whole link or code and try again.'); }
 }
 async function shareQuiz(quiz){
   if (!clueCount(quiz)) return toast('Write at least one question before sharing.');
   const code = await encodeQuiz(quiz);
   const text = IN_CLAUDE ? code : location.origin + location.pathname + '#q=' + code;
-  try { await navigator.clipboard.writeText(text); toast(IN_CLAUDE ? 'Quiz code copied. Others add it with Paste a quiz code.' : 'Share link copied'); }
+  try { await navigator.clipboard.writeText(text); toast(IN_CLAUDE ? 'Quiz code copied — open it with “open a shared quiz”. On your live site this becomes a normal link.' : 'Link copied. It opens the quiz ready to host.'); }
   catch { modal({ text: IN_CLAUDE ? 'Copy this quiz code' : 'Copy this share link', field: 'show', value: text, ok: 'Done', cancel: '' }); }
 }
 async function downloadQuiz(quiz){
@@ -401,9 +506,9 @@ async function downloadQuiz(quiz){
   const filename = (quiz.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'quiz') + '.json';
   if (IN_CLAUDE){
     const dl = await window.claude.use('downloads');
-    if (!dl) return toast('Downloads aren’t available here. Use Copy code to keep this quiz.');
+    if (!dl) return toast('Downloads aren’t available here. Use Copy link to keep this quiz.');
     try { await dl.save({ filename, data }); }
-    catch (e) { if (e && e.code !== 'declined') toast('Couldn’t save the file. Use Copy code instead.'); }
+    catch (e) { if (e && e.code !== 'declined') toast('Couldn’t save the file. Use Copy link instead.'); }
     return;
   }
   const a = document.createElement('a');
@@ -467,23 +572,37 @@ function beep(){
 
 /* ---------- home ---------- */
 let view = 'home';
+const EXAMPLES = [SAMPLE, SAMPLE_BOARD];
+const SHOW_READY = false; // hidden for now: set true to show "Ready-made quizzes" on the homepage again
+const kindTag = q => isBoard(q) ? '<span class="kind jb">Jeopardy board</span>' : '<span class="kind">Classic quiz</span>';
+const readyRow = (q, open) => `
+  <div class="qz"><div><h3>${esc(q.title || 'Quiz')}</h3>${q.settings ? `<small>${kindTag(q)}${describe(q)}</small>` : ''}</div>
+  <div class="row">${open}</div></div>`;
 async function showHome(){
   view = 'home'; clearUrl(); stopTimer();
   const list = loadAll().map(prep);
-  const shareLabel = IN_CLAUDE ? 'Copy code' : 'Copy link';
+  const shareLabel = 'Copy link';
   app.innerHTML = `
   <div class="wrap">
     <div class="mark"><span class="badge" aria-hidden="true"><span>🦦</span></span>Quizotter</div>
     <p class="lede">Host a quiz on any video call. Share this tab, read the questions out loud, and reveal the answers one by one.</p>
-    <div class="row">
-      <button class="btn primary" data-act="new">New quiz</button>
-      <button class="btn" data-act="import">Open a quiz file</button>
-      <button class="btn" data-act="paste">Paste a quiz code</button>
+    <h2>Make a quiz</h2>
+    <div class="picks">
+      <button class="pick" data-act="make" data-v="list">
+        <span class="pick-art" aria-hidden="true"><span class="pa-stack"><i class="s2"></i><i class="s1"></i><span class="card"><b class="n">1 / 6</b><i class="q"></i><i class="q short"></i><i class="ans"></i></span></span></span>
+        <span class="pick-name">Classic quiz</span>
+        <span class="pick-desc">Questions one after another. Read each one out, then reveal the answer.</span>
+      </button>
+      <button class="pick" data-act="make" data-v="board">
+        <span class="pick-art" aria-hidden="true"><span class="pa-board">${'<i class="h"></i>'.repeat(4)}${'<i><b></b></i>'.repeat(12)}</span></span>
+        <span class="pick-name">Jeopardy board</span>
+        <span class="pick-desc">A grid of categories and point values. Players pick a square, and you reveal the clue.</span>
+      </button>
     </div>
-    <h2>Your quizzes</h2>
-    ${list.length ? `<div>${list.map(q => `
+    <p class="also">Already have a quiz? <button class="link inline" data-act="import">Open a quiz file</button> or <button class="link inline" data-act="paste">open a shared quiz</button>.</p>
+    ${list.length ? `<h2>Your quizzes</h2><div>${list.map(q => `
       <div class="qz" data-id="${q.id}">
-        <div><h3>${esc(q.title || 'Untitled quiz')}</h3><small>${isBoard(q) ? '<span class="kind jb">Jeopardy board</span>' : '<span class="kind">Question list</span>'}${describe(q)}</small></div>
+        <div><h3>${esc(q.title || 'Untitled quiz')}</h3><small>${kindTag(q)}${describe(q)}</small></div>
         <div class="row">
           <button class="link go" data-act="host">Host</button>
           <button class="link" data-act="edit">Edit</button>
@@ -491,20 +610,20 @@ async function showHome(){
           <button class="link" data-act="download">Download</button>
           <button class="link" data-act="delete">Delete</button>
         </div>
-      </div>`).join('')}</div>`
-    : `<div class="empty"><p>No quizzes yet. Write your own, or start from a sample to see how hosting works.</p>
-        <div class="row"><button class="btn" data-act="sample">Add the sample quiz</button><button class="btn" data-act="sampleboard">Add the sample board</button></div></div>`}
-    <div id="featured"></div>
-    <p class="tip">Quizzes are saved in this browser. Use ${shareLabel} or Download to move them to another computer or give them to a friend.</p>
+      </div>`).join('')}</div>
+    <p class="tip">Quizzes are saved in this browser. Use ${shareLabel} or Download to move them to another computer or give them to a friend.</p>` : ''}
+    <section id="ready"></section>
   </div>`;
   app.oninput = null;
   app.onclick = e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const quiz = getQuiz(b.closest('[data-id]')?.dataset.id);
     switch (b.dataset.act){
-      case 'new': { const q = prep({ id: uid(), title: '', settings: normSettings({}), questions: [blankClue()] }); upsert(q); showEdit(q.id); break; }
-      case 'sample': upsert(normalize(SAMPLE)); showHome(); break;
-      case 'sampleboard': upsert(normalize(SAMPLE_BOARD)); showHome(); break;
+      case 'make': {
+        const q = prep({ id: uid(), title: '', settings: normSettings({ format: b.dataset.v }), questions: [blankClue()] });
+        upsert(q); showEdit(q.id); break;
+      }
+      case 'example': showPreview(normalize(EXAMPLES[+b.dataset.ex])); break;
       case 'import': fileInput.click(); break;
       case 'paste': pasteCode(); break;
       case 'host': startHost(quiz, showHome); break;
@@ -517,18 +636,27 @@ async function showHome(){
         break;
     }
   };
-  // Quizzes committed to the repo's /quizzes folder show up here (self-hosted only)
-  if (IN_CLAUDE) return;
-  try {
-    const res = await fetch('quizzes/index.json', { cache: 'no-cache' });
-    if (!res.ok || view !== 'home') return;
-    const items = (await res.json()).filter(x => x && x.file);
-    if (!items.length) return;
-    document.getElementById('featured').innerHTML = `<h2>On this site</h2><div>${items.map(x => `
-      <div class="qz"><div><h3>${esc(x.title || x.file)}</h3></div>
-      <div class="row"><a class="link go" href="?src=quizzes/${encodeURIComponent(x.file)}">Open</a></div></div>`).join('')}</div>`;
-  } catch {}
+  // Ready-made quizzes: the site's /quizzes folder when it has any, otherwise the built-in examples
+  if (!SHOW_READY) return;
+  let rows = '';
+  if (!IN_CLAUDE) {
+    try {
+      const res = await fetch('quizzes/index.json', { cache: 'no-cache' });
+      const items = res.ok ? (await res.json()).filter(x => x && x.file) : [];
+      const quizzes = await Promise.all(items.map(x => fetch('quizzes/' + encodeURIComponent(x.file), { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : null).then(j => j && normalize(j)).catch(() => null)));
+      rows = items.map((x, i) => readyRow(quizzes[i] ? { ...quizzes[i], title: x.title || quizzes[i].title } : { title: x.title || x.file },
+        `<a class="link go" href="?src=quizzes/${encodeURIComponent(x.file)}">Open</a>`)).join('');
+    } catch {}
+  }
+  if (!rows) rows = EXAMPLES.map((raw, i) => readyRow(normalize(raw), `<button class="link go" data-act="example" data-ex="${i}">Open</button>`)).join('');
+  const ready = document.getElementById('ready');
+  if (ready && view === 'home') ready.innerHTML = `<h2>Ready-made quizzes</h2><p class="sub">Host one right away, or save a copy to make it your own.</p><div>${rows}</div>`;
 }
+
+// a quiz someone opened but never typed in isn't worth keeping
+const untouched = q => !q.title.trim() && q.questions.every(x => !x.q && !x.a && !x.note)
+  && (!q.board || q.board.categories.every(c => !c.name && c.clues.every(x => !x.q && !x.a && !x.note)));
 
 fileInput.onchange = async () => {
   const f = fileInput.files[0]; fileInput.value = ''; if (!f) return;
@@ -537,22 +665,22 @@ fileInput.onchange = async () => {
 };
 
 /* ---------- editor (shared shell) ---------- */
-function showEdit(id){
+function showEdit(id, settingsOpen = false){
   const cur = getQuiz(id); if (!cur) return showHome();
   view = 'edit'; clearUrl();
   const s = cur.settings, board = isBoard(cur);
   app.innerHTML = `
   <div class="wrap ${board ? 'wide' : ''}">
-    <nav class="top"><button class="link" data-act="home">‹ All quizzes</button><span class="saved" id="saved" aria-live="polite"></span></nav>
+    <nav class="top"><button class="link" data-act="home">‹ All quizzes</button>
+      <span class="row" style="gap:16px"><span class="saved" id="saved" aria-live="polite"></span>
+        <button class="link" data-act="share">Copy link</button>
+        <button class="link" data-act="download">Download</button></span></nav>
     <input class="title-in" id="title" value="${esc(cur.title)}" placeholder="Name your quiz" aria-label="Quiz name">
-    <div class="row">
-      <button class="btn primary" data-act="host">Host this quiz</button>
-      <button class="btn" data-act="share">${IN_CLAUDE ? 'Copy quiz code' : 'Copy share link'}</button>
-      <button class="btn" data-act="download">Download</button>
-    </div>
-    <div class="opts" role="group" aria-label="Game options">
+    <div class="setline"><span id="setsum"></span>
+      <button class="link inline" data-act="settings" aria-expanded="${settingsOpen}">${settingsOpen ? 'Done' : 'Change'}</button></div>
+    <div class="opts" id="opts" ${settingsOpen ? '' : 'hidden'} role="group" aria-label="Game options">
       <div class="seg" role="group" aria-label="Format">
-        <button data-act="fmt" data-v="list" aria-pressed="${!board}">Question list</button>
+        <button data-act="fmt" data-v="list" aria-pressed="${!board}">Classic quiz</button>
         <button data-act="fmt" data-v="board" aria-pressed="${board}">Jeopardy board</button>
       </div>
       <div class="opt-group">
@@ -574,15 +702,19 @@ function showEdit(id){
     <details class="bulk"><summary>${board ? 'Paste clues as text' : 'Paste a list of questions'}</summary>
       ${board
         ? '<p>One clue per line as <code>column | question | answer</code>, for example <code>2 | The largest ocean | Pacific</code>. Clues fill each column from the top. Name a column with <code>2 | Geography</code>. Add a fourth part for a host note.</p>'
-        : '<p>One question per line, like <code>Capital of Peru? | Lima</code>. Add a third part for a host note.</p>'}
+        : '<p>One question per line, like <code>Capital of Peru? | Lima</code>. Add a third part for a host note, and type <code>\\n</code> for a new line.</p>'}
       <textarea id="bulk" rows="6" aria-label="Text to paste"></textarea>
       <button class="btn" data-act="bulk">${board ? 'Add these clues' : 'Add these questions'}</button>
     </details>
+    <div class="actionbar"><button class="btn primary" data-act="host">Host this quiz</button></div>
   </div>`;
   const saved = document.getElementById('saved');
   let saveT;
   const save = () => { saved.textContent = 'Saving…'; clearTimeout(saveT); saveT = setTimeout(() => { if (upsert(cur)) saved.textContent = 'Saved'; }, 300); };
   const syncOpts = () => {
+    document.getElementById('setsum').textContent = [s.format === 'board' ? 'Jeopardy board' : 'Classic quiz',
+      s.timerOn ? `${s.timerLen}s timer` : 'no timer',
+      s.scoreOn ? plural(s.players, 'player') : 'no scoreboard'].join(' · ');
     app.querySelector('[data-o=timerLen]').disabled = !s.timerOn;
     const st = document.getElementById('stepper'); st.classList.toggle('off', !s.scoreOn);
     st.querySelectorAll('button').forEach(b => b.disabled = !s.scoreOn);
@@ -601,13 +733,19 @@ function showEdit(id){
   app.onclick = e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     switch (b.dataset.act){
-      case 'home': upsert(cur); showHome(); break;
+      case 'home': clearTimeout(saveT); if (untouched(cur)) removeQuiz(cur.id); else upsert(cur); showHome(); break;
       case 'host': upsert(cur); startHost(cur, () => showEdit(cur.id)); break;
       case 'share': upsert(cur); shareQuiz(cur); break;
       case 'download': downloadQuiz(cur); break;
+      case 'settings': {
+        const o = document.getElementById('opts'), open = o.hidden;
+        o.hidden = !open; b.setAttribute('aria-expanded', String(open));
+        b.textContent = open ? 'Done' : 'Change';
+        break;
+      }
       case 'fmt':
         if (b.dataset.v === s.format) break;
-        s.format = b.dataset.v; prep(cur); upsert(cur); showEdit(cur.id);
+        s.format = b.dataset.v; prep(cur); upsert(cur); showEdit(cur.id, true);
         break;
       case 'pminus': s.players = clamp(s.players - 1, 1, MAX_PLAYERS); syncOpts(); save(); break;
       case 'pplus': s.players = clamp(s.players + 1, 1, MAX_PLAYERS); syncOpts(); save(); break;
@@ -622,7 +760,7 @@ function showEdit(id){
       default: ed.click(b);
     }
   };
-  ed.render();
+  syncOpts(); ed.render();
   if (!cur.title) document.getElementById('title').focus();
 }
 
@@ -633,7 +771,7 @@ function listEditor(cur, save){
       <li class="qrow" data-i="${i}">
         <div class="qnum">${i + 1}</div>
         <div class="qfields">
-          <textarea data-f="q" rows="2" placeholder="Question ${i + 1}" aria-label="Question ${i + 1}">${esc(x.q)}</textarea>
+          <textarea data-f="q" rows="${Math.max(2, lineCount(x.q))}" placeholder="Question ${i + 1}" aria-label="Question ${i + 1}">${esc(x.q)}</textarea>
           <textarea data-f="a" rows="${lineCount(x.a)}" placeholder="Answer (press Enter for a new line, up to 5)" aria-label="Answer ${i + 1}">${esc(x.a)}</textarea>
           <input data-f="note" value="${esc(x.note)}" placeholder="Host note or fun fact (optional)" aria-label="Note ${i + 1}">
         </div>
@@ -651,7 +789,7 @@ function listEditor(cur, save){
     input(e){
       const t = e.target, f = t.dataset.f, row = t.closest('.qrow');
       if (!f || !row) return;
-      if (f === 'a') limitAnswer(t);
+      if (f === 'a' || f === 'q') limitLines(t, f === 'q' ? 'Questions' : 'Answers', f === 'q' ? 2 : 1);
       qs[+row.dataset.i][f] = t.value; save();
     },
     click(b){
@@ -669,16 +807,16 @@ function listEditor(cur, save){
       }
     },
     bulk(lines){
-      const added = lines.map(([q, a = '', note = '']) => ({ q, a, note }));
+      const added = lines.map(([q, a = '', note = '']) => ({ q: capLines(unescapeNL(q)), a: capLines(unescapeNL(a)), note }));
       if (!added.length) return '';
       if (qs.length === 1 && !qs[0].q && !qs[0].a) qs.length = 0; // replace the starter blank question
       qs.push(...added); return `Added ${plural(added.length, 'question')}`;
     },
   };
 }
-function limitAnswer(t){
-  if (t.value.split('\n').length > MAX_ANSWER_LINES) { t.value = capLines(t.value); toast('Answers can be up to 5 lines.'); }
-  t.rows = lineCount(t.value);
+function limitLines(t, what = 'Answers', minRows = 1){
+  if (t.value.split('\n').length > MAX_LINES) { t.value = capLines(t.value); toast(`${what} can be up to 5 lines.`); }
+  t.rows = Math.max(minRows, lineCount(t.value));
 }
 
 /* the board editor: categories across the top, point values down the side, click any cell to write its clue */
@@ -715,13 +853,15 @@ function boardEditor(cur, save){
     const back = document.createElement('div'); back.className = 'modal-back';
     back.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Edit clue">
       <p>${esc(c.name || 'Category ' + (ci + 1))} for ${money(B.values[r], cur)}</p>
-      <label>Question<textarea class="field" data-k="q" rows="3">${esc(x.q)}</textarea></label>
+      <label>Clue (up to 5 lines)<textarea class="field" data-k="q" rows="${Math.max(3, lineCount(x.q))}">${esc(x.q)}</textarea></label>
       <label>Answer (up to 5 lines)<textarea class="field" data-k="a" rows="${lineCount(x.a)}">${esc(x.a)}</textarea></label>
       <label>Host note (optional)<input data-k="note" value="${esc(x.note)}"></label>
       <div class="row spread"><button class="link" data-r="clear">Clear clue</button><button class="btn primary" data-r="done">Done</button></div>
     </div>`;
     const close = () => { back.remove(); render(); body.querySelector(`.bd-cell[data-c="${ci}"][data-r="${r}"]`)?.focus(); };
-    back.oninput = e => { const k = e.target.dataset.k; if (!k) return; if (k === 'a') limitAnswer(e.target); x[k] = e.target.value; save(); };
+    back.oninput = e => { const k = e.target.dataset.k; if (!k) return;
+      if (k === 'a' || k === 'q') limitLines(e.target, k === 'q' ? 'Clues' : 'Answers', k === 'q' ? 3 : 1);
+      x[k] = e.target.value; save(); };
     back.onclick = e => {
       if (e.target === back) return close();
       const act = e.target.closest('[data-r]')?.dataset.r;
@@ -773,7 +913,7 @@ function boardEditor(cur, save){
         if (parts.length === 2) { c.name = parts[1]; names++; continue; }
         let r = c.clues.findIndex(x => !x.q && !x.a);
         if (r < 0) { if (B.values.length >= MAX_ROWS) continue; addRow(); r = c.clues.length - 1; }
-        c.clues[r] = { q: parts[1], a: capLines((parts[2] || '').replace(/\\n/g, '\n')), note: parts[3] || '' };
+        c.clues[r] = { q: capLines(unescapeNL(parts[1])), a: capLines(unescapeNL(parts[2])), note: parts[3] || '' };
         clues++;
       }
       if (!clues && !names) return '';
@@ -827,7 +967,7 @@ function showHost(quiz, onExit){
     <div class="progress" id="progress"></div>
     <div class="bar">
       <button class="sbtn" data-act="exit">✕ Exit</button>
-      ${board ? '<button class="sbtn back-top" data-act="toboard" id="barBoard" hidden>‹ Back to board</button>' : ''}
+      ${board ? '<button class="sbtn back-top" data-act="toboard" id="barBoard" hidden><span class="wide-only">‹ Back to board</span><span class="narrow-only">‹ Board</span></button>' : ''}
       <span class="grow">${esc(quiz.title || 'Quiz')}</span>
       ${s.timerOn ? `<div class="timer">
         <button class="sbtn" data-act="timer" id="tbtn">Start timer</button>
@@ -883,8 +1023,27 @@ const hint = (...parts) => [...parts, H.s.timerOn && 'T starts the timer', score
 function renderStage(){
   const main = document.getElementById('stageMain');
   main.classList.toggle('is-board', H.board && H.screen === 'board');
-  return H.board ? renderBoardStage(main) : renderListStage(main);
+  const out = H.board ? renderBoardStage(main) : renderListStage(main);
+  requestAnimationFrame(fitStage);
+  return out;
 }
+// a tall clue (or a long leaderboard) shrinks to fit rather than scrolling off a shared screen
+function fitStage(){
+  const main = document.getElementById('stageMain');
+  if (!main || main.classList.contains('is-board') || !main.children.length) return;
+  const kids = main.children, first = kids[0], last = kids[kids.length - 1];
+  // offsetTop/offsetHeight are layout-only, so the reveal animation's transform can't skew this
+  const needed = () => last.offsetTop + last.offsetHeight - first.offsetTop;
+  let fit = 1;
+  main.style.setProperty('--fit', fit);
+  while (fit > 0.45 && needed() > main.clientHeight - 2) {
+    fit = Math.round((fit - 0.04) * 100) / 100;
+    main.style.setProperty('--fit', fit);
+  }
+}
+const refit = () => { if (view === 'host') fitStage(); };
+addEventListener('resize', refit);
+document.fonts?.ready.then(refit);   // webfonts land late on a first visit and change the height
 function renderListStage(main){
   const { quiz, i, shown } = H, n = quiz.questions.length;
   document.getElementById('progress').style.width = (Math.min(i, n) / n * 100) + '%';
@@ -900,10 +1059,12 @@ function renderListStage(main){
     hint('Space reveals', 'arrow keys move'));
 }
 function renderClue(main, tag, x, shown, played = false){
-  const len = x.q.length;
+  const len = x.q.length, rows = x.q.split('\n').length, steps = ['xl', 'l', 'm'];
+  // long clues and multi-line ones each step the text down a size, so they always fit the screen
+  const size = steps[Math.max(len < 60 ? 0 : len < 140 ? 1 : 2, rows >= 4 ? 2 : rows >= 2 ? 1 : 0)];
   main.innerHTML = `
     <div class="tagrow"><div class="qtag">${esc(tag)}</div>${played ? '<span class="played-tag">✓ Already played</span>' : ''}</div>
-    <h1 class="qtext ${len < 60 ? 'xl' : len < 140 ? 'l' : 'm'}">${esc(x.q) || '…'}</h1>
+    <h1 class="qtext ${size} ${rows > 1 ? 'lines' : ''}">${esc(x.q) || '…'}</h1>
     ${shown ? `<div class="answer shown ${x.a.includes('\n') ? 'multi' : ''}" id="ans">${esc(x.a.trim()) || 'No answer written'}</div>${x.note ? `<p class="note">${esc(x.note)}</p>` : ''}`
             : `<div class="answer hidden">Answer hidden</div>`}`;
 }
@@ -970,7 +1131,8 @@ function renderClock(){
   const c = document.getElementById('clock'); if (!c) return;
   c.textContent = `${Math.floor(H.left / 60)}:${String(H.left % 60).padStart(2, '0')}`;
   c.classList.toggle('low', H.left <= 5);
-  document.getElementById('tbtn').textContent = H.tick ? 'Pause' : (H.left < H.len && H.left > 0 ? 'Resume' : 'Start timer');
+  document.getElementById('tbtn').textContent = H.tick ? 'Pause'
+    : (H.left < H.len && H.left > 0 ? 'Resume' : (innerWidth <= 640 ? 'Start' : 'Start timer'));
 }
 function toggleTimer(){
   if (!H.s.timerOn) return;
@@ -1054,7 +1216,11 @@ document.addEventListener('keydown', e => {
 (async function boot(){
   const src = new URLSearchParams(location.search).get('src');
   if (location.hash.startsWith('#q=')){
-    try { return showPreview(await decodeQuiz(location.hash.slice(3))); }
+    try {
+      const quiz = await decodeQuiz(location.hash.slice(3));
+      // a shared link drops straight into host mode; Exit leads to the quiz's page
+      return clueCount(quiz) ? showHost(quiz, () => showPreview(quiz)) : showPreview(quiz);
+    }
     catch { showHome(); return toast('This share link is incomplete. Ask for a fresh link.'); }
   }
   if (src && !IN_CLAUDE){
