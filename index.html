@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quizotter</title>
+<meta name="claude:search" content="Quizotter is a tool for hosting a quiz out loud on a video call. You write either a classic list of questions or a Jeopardy-style board of categories and point values, then host it full screen: read each question aloud, reveal the answer, and tap sea-creature player cards to keep score. It has an optional timer, shareable links and downloadable quiz files.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,11 +132,11 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
   background:radial-gradient(120% 70% at 50% -10%, var(--stage-top) 0%, var(--stage) 55%, var(--stage-deep) 100%);
   padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 .progress{position:absolute;top:0;left:0;height:6px;background:var(--answer);transition:width .3s}
-.bar{display:flex;align-items:center;gap:12px;padding:16px 20px 8px;flex-wrap:wrap}
+.bar{display:flex;align-items:center;gap:12px;padding:clamp(8px,2vh,16px) 20px clamp(4px,1vh,8px);flex-wrap:wrap}
 .bar .grow{flex:1;font-size:clamp(15px,2.2vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.2;opacity:.95;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sbtn{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);color:var(--stage-ink);border-radius:12px;padding:8px 14px;font-weight:600;cursor:pointer}
 .sbtn:hover{background:rgba(255,255,255,.2)}
-.sbtn.big{padding:12px 24px;font-size:20px}
+.sbtn.big{padding:clamp(7px,1.5vh,12px) clamp(14px,3vw,24px);font-size:clamp(15px,2.5vh,20px)}
 .sbtn.reveal{background:var(--answer);color:var(--answer-ink);border-color:var(--answer);min-width:10em}
 .timer{display:flex;align-items:center;gap:6px}
 .narrow-only{display:none}
@@ -159,26 +160,32 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .answer.multi{font-size:calc(clamp(16px,2.3vw,30px) * var(--fit,1));line-height:1.3;padding:16px 36px}
 .note{font-size:calc(clamp(15px,1.6vw,20px) * var(--fit,1));opacity:.85;max-width:36em;margin:-1.5vh 0 0}
 @keyframes flip{from{transform:perspective(600px) rotateX(90deg) scale(.8)}to{transform:none}}
-.controls{display:flex;justify-content:center;gap:12px;padding:10px 20px 6px;flex-wrap:wrap}
-.keys{text-align:center;font-size:13px;opacity:.6;padding:0 20px 10px}
+.controls{display:flex;justify-content:center;gap:12px;padding:clamp(5px,1.3vh,10px) 20px clamp(3px,.8vh,6px);flex-wrap:wrap}
+.keys{text-align:center;font-size:13px;opacity:.6}
+/* the hint keeps the middle, the credit its own column, so neither can land on the other */
+.hintrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;padding:0 clamp(10px,1.6vw,22px) clamp(4px,1.2vh,10px)}
+.stage-credit{justify-self:end;font-size:clamp(10px,.8vw,11.5px);color:inherit;text-decoration:none;opacity:.22;
+  white-space:nowrap;letter-spacing:.01em;transition:opacity .15s}
+.stage-credit:hover,.stage-credit:focus-visible{opacity:.9;text-decoration:underline;text-underline-offset:3px}
 
 /* player roster */
-.roster{display:flex;justify-content:center;gap:10px;padding:60px 16px 14px;background:rgba(3,40,58,.55);flex-wrap:nowrap;overflow-x:auto}
-.pcard{position:relative;flex:0 1 140px;min-width:100px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px 10px;border-radius:16px;background:rgba(255,255,255,.08);border:2px solid transparent}
+/* the roster scales with the window height, so zooming in gives the board room instead of squashing it */
+.roster{display:flex;justify-content:center;gap:10px;padding:clamp(26px,7.5vh,60px) 16px clamp(8px,1.8vh,14px);background:rgba(3,40,58,.55);flex-wrap:nowrap;overflow-x:auto}
+.pcard{position:relative;flex:0 1 clamp(92px,17.5vh,140px);min-width:clamp(70px,12.5vh,100px);display:flex;flex-direction:column;align-items:center;gap:clamp(3px,.8vh,6px);padding:0 6px clamp(6px,1.3vh,10px);border-radius:16px;background:rgba(255,255,255,.08);border:2px solid transparent}
 /* creatures stand free and pop up over the top of their card, like peeking out of the water */
-.pa{position:relative;width:96px;height:80px;margin-top:-40px;border:0;background:none;font-size:72px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
+.pa{position:relative;width:clamp(46px,12vh,96px);height:clamp(38px,10vh,80px);margin-top:calc(-1 * clamp(19px,5vh,40px));border:0;background:none;font-size:clamp(34px,9vh,72px);line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
   filter:drop-shadow(0 6px 0 rgba(3,40,58,.35));transition:transform .15s ease}
 .pa:hover{transform:scale(1.08) rotate(-5deg)}
-.crown{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-12deg);font-size:30px;line-height:1;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 0 rgba(3,40,58,.35))}
+.crown{position:absolute;top:calc(-1 * clamp(9px,2vh,16px));left:50%;transform:translateX(-50%) rotate(-12deg);font-size:clamp(17px,3.75vh,30px);line-height:1;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 0 rgba(3,40,58,.35))}
 /* name plates look like buoys: white with red end bands */
-.pn{border:0;color:#0D2B3A;font-weight:700;font-size:14px;line-height:1.2;padding:4px 12px;border-radius:14px;cursor:text;max-width:100%;
+.pn{border:0;color:#0D2B3A;font-weight:700;font-size:clamp(11px,1.75vh,14px);line-height:1.2;padding:clamp(2px,.5vh,4px) 12px;border-radius:14px;cursor:text;max-width:100%;
   background:linear-gradient(90deg,#E8544E 0 6px,#FFFFFF 6px calc(100% - 6px),#E8544E calc(100% - 6px));box-shadow:0 2px 0 rgba(3,40,58,.35);
   overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word}
 .pn:hover{outline:2px solid var(--answer);outline-offset:1px}
 .ps{display:flex;align-items:center;gap:6px}
-.ps b{font-size:28px;font-weight:800;color:var(--answer);font-variant-numeric:tabular-nums;min-width:1.2em;text-align:center}
+.ps b{font-size:clamp(17px,3.5vh,28px);font-weight:800;color:var(--answer);font-variant-numeric:tabular-nums;min-width:1.2em;text-align:center}
 .ps b.neg{color:var(--stage-bad)}
-.pm{width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--stage-ink);font-weight:800;line-height:1;cursor:pointer;opacity:.55}
+.pm{width:clamp(20px,3.25vh,26px);height:clamp(20px,3.25vh,26px);border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--stage-ink);font-weight:800;line-height:1;cursor:pointer;opacity:.55}
 .pm:hover{opacity:1;background:rgba(255,122,130,.4)}
 .pk{position:absolute;top:6px;left:9px;font-size:12px;opacity:.4}
 .pcard.up{animation:up .45s}
@@ -190,7 +197,7 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .pedit{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
 .pedit button{background:none;border:0;color:var(--stage-ink);font-size:12px;opacity:.75;cursor:pointer;padding:2px 4px;border-radius:5px}
 .pedit button:hover{opacity:1;background:rgba(255,255,255,.15)}
-.pcard.empty{cursor:pointer;flex:0 0 56px;min-width:56px;background:transparent;border:2px dashed rgba(255,255,255,.16);color:rgba(255,255,255,.4);font-size:26px;justify-content:center;min-height:110px;padding:0}
+.pcard.empty{cursor:pointer;flex:0 0 56px;min-width:56px;background:transparent;border:2px dashed rgba(255,255,255,.16);color:rgba(255,255,255,.4);font-size:26px;justify-content:center;min-height:clamp(66px,13.75vh,110px);padding:0}
 .pcard.empty:hover{border-color:rgba(255,255,255,.45);color:rgba(255,255,255,.8)}
 
 .end h1{font-size:calc(clamp(40px,7vw,96px) * var(--fit,1));margin:0;letter-spacing:-.03em;line-height:1}
@@ -205,11 +212,27 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 /* board editor: a 2-D grid, categories across, point values down */
 .bd-scroll{overflow-x:auto;margin:20px 0 10px;padding-bottom:6px}
-.bd-grid{display:grid;grid-template-columns:84px repeat(var(--cols),minmax(130px,1fr));gap:6px;min-width:calc(84px + var(--cols) * 136px)}
+.bd-grid{display:grid;grid-template-columns:96px repeat(var(--cols),minmax(130px,1fr));gap:6px;min-width:calc(96px + var(--cols) * 136px)}
 .bd-corner{display:grid;place-items:center}
 .bd-corner select{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:6px 4px;font-weight:700}
-.bd-cat{width:100%;font-weight:800;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:8px 6px}
-.bd-val{width:100%;text-align:center;font-weight:800;color:var(--accent);border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 2px}
+/* each category and row carries its own delete control, so you remove the one you mean */
+.bd-head,.bd-rowhead{position:relative;display:flex}
+.bd-cat{width:100%;font-weight:800;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:8px 26px}
+.bd-val{width:100%;text-align:center;font-weight:800;color:var(--accent);border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 22px 6px 6px;-moz-appearance:textfield}
+.bd-val::-webkit-inner-spin-button,.bd-val::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.bd-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:22px;height:22px;padding:0;border:0;border-radius:50%;
+  background:transparent;color:var(--muted);font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.bd-x::before{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%)}
+.bd-x:hover,.bd-x:focus-visible{background:var(--bad);color:#fff}
+.bd-add{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.credit{margin:56px 0 8px;text-align:center;font-size:14px;color:var(--muted)}
+.credit a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;
+  text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.credit a:hover,.credit a:focus-visible{text-decoration-color:var(--accent)}
+.fmt{margin:10px 0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);
+  font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto}
+.foot-actions{margin-top:22px;padding-top:14px;border-top:2px solid var(--line)}
+.danger-link:hover{color:var(--bad)}
 .bd-cell{min-height:74px;border:2px dashed var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:14px;padding:8px;cursor:pointer;text-align:left;line-height:1.3}
 .bd-cell.filled{border-style:solid;background:var(--card);color:var(--ink)}
 .bd-cell:hover{border-color:var(--accent)}
@@ -220,9 +243,12 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .modal .spread{justify-content:space-between}
 /* board on the host screen */
 .stage-main.is-board{align-items:stretch;padding:0 2.5vw;overflow-x:auto}
-.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(96px,1fr));grid-template-rows:auto repeat(var(--rows),1fr);gap:8px;min-height:0;padding-bottom:4px}
-.grid .cat{background:rgba(3,40,58,.6);border-radius:12px;display:grid;place-items:center;padding:10px 8px;font-weight:800;font-size:clamp(14px,1.7vw,24px);line-height:1.1;text-wrap:balance}
-.tile{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.12);border-radius:12px;color:var(--answer);font-weight:800;font-size:clamp(20px,3.2vw,50px);cursor:pointer;font-variant-numeric:tabular-nums;min-height:40px}
+/* --tilebase/--catbase are the starting sizes; fitBoard() overrides them per board so nothing is ever clipped */
+/* minmax(0,1fr) rows and columns let the whole board shrink to the space it has, at any zoom level */
+.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(clamp(60px,6.5vw,96px),1fr));grid-template-rows:minmax(0,auto) repeat(var(--rows),minmax(0,1fr));gap:clamp(3px,0.6vmin,8px);min-height:0;padding-bottom:4px;
+  --tilebase:clamp(20px,3.2vw,50px);--catbase:clamp(14px,1.7vw,24px)}
+.grid .cat{background:rgba(3,40,58,.6);border-radius:12px;display:grid;place-items:center;padding:clamp(1px,1vmin,10px) clamp(2px,1vmin,8px);font-weight:800;font-size:var(--catfs,var(--catbase));line-height:1.1;text-wrap:balance;overflow:hidden;overflow-wrap:anywhere}
+.tile{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.12);border-radius:12px;color:var(--answer);font-weight:800;font-size:var(--tilefs,var(--tilebase));line-height:1;cursor:pointer;font-variant-numeric:tabular-nums;min-height:0;overflow:hidden;padding:0 2px}
 .tile:hover{background:rgba(255,255,255,.2)}
 .tile:disabled{background:transparent;border:2px dashed rgba(255,255,255,.1);color:transparent;cursor:default}
 /* played tiles stay clickable but read as done: faded, crossed out, with a check */
@@ -243,10 +269,11 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .modal p{margin:0;font-weight:600}
 .modal textarea{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;resize:vertical;font-size:14px;word-break:break-all}
 .modal .row{justify-content:flex-end}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:100;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:100;max-width:90vw;display:flex;align-items:center;gap:14px}
+.toast-btn{border:0;background:none;color:var(--pop);font:inherit;font-weight:800;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
 /* phones: shrink the chrome so the question keeps the room, and keep the roster to one scrolling row */
 @media (max-width:640px){
-  .keys{display:none}
+  .keys,.stage-credit{display:none}
   .bar{padding:8px 10px 4px;gap:8px}
   .sbtn{padding:8px 12px;font-size:14px;border-radius:10px}
   .sbtn.big{padding:9px 16px;font-size:16px}
@@ -272,12 +299,12 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 }
 /* short screens, above all a phone turned sideways: give the board and clue the room */
 @media (max-height:520px){
-  .keys{display:none}
+  .keys,.stage-credit{display:none}
   .bar{padding:6px 10px 2px;gap:8px}
   .controls{padding:6px 12px 2px;gap:8px}
-  .grid{gap:5px;padding-bottom:2px}
-  .grid .cat{padding:4px 6px;font-size:clamp(11px,1.5vw,18px)}
-  .tile{min-height:26px;font-size:clamp(15px,2.6vw,34px);border-radius:9px}
+  .grid{padding-bottom:2px;--tilebase:clamp(15px,2.6vw,34px);--catbase:clamp(11px,1.5vw,18px)}
+  .grid .cat{padding:4px 6px}
+  .tile{border-radius:9px}
   /* players become compact pills, so the board and clue keep the height */
   .roster{padding:12px 10px 6px;gap:6px}
   .pcard{flex:0 0 auto;min-width:0;flex-direction:row;align-items:center;gap:7px;padding:4px 10px 4px 6px;border-radius:999px}
@@ -303,9 +330,9 @@ code{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
   .sbtn{padding:5px 9px;font-size:13px}
   .sbtn.big{padding:6px 12px;font-size:14px}
   .controls{padding:4px 10px 2px}
-  .grid{gap:4px}
-  .grid .cat{padding:2px 4px;font-size:11px;line-height:1.05}
-  .tile{min-height:20px;font-size:clamp(13px,2.2vw,26px);border-radius:7px}
+  .grid{--tilebase:clamp(13px,2.2vw,26px);--catbase:11px}
+  .grid .cat{padding:2px 4px;line-height:1.05}
+  .tile{border-radius:7px}
   .roster{padding:10px 8px 4px;gap:5px}
   .pa{width:28px;height:28px;font-size:20px}
   .ps b{font-size:13px}
@@ -522,23 +549,33 @@ function startHost(quiz, onExit){
 
 /* ---------- little helpers ---------- */
 let toastTimer;
-function toast(msg){
+function toast(msg, action){
   document.querySelector('.toast')?.remove();
   const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
-  document.body.appendChild(t); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 2600);
+  if (action){                      // e.g. Undo after a delete, so removing is never a dead end
+    const b = document.createElement('button');
+    b.className = 'toast-btn'; b.textContent = action.label;
+    b.onclick = () => { t.remove(); action.run(); };
+    t.appendChild(b);
+  }
+  document.body.appendChild(t); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), action ? 8000 : 2600);
 }
-function modal({ text, ok = 'OK', cancel = 'Cancel', field = null, value = '', danger = false }){
+function modal({ text, ok = 'OK', cancel = 'Cancel', alt = null, field = null, value = '', danger = false }){
   return new Promise(resolve => {
     const back = document.createElement('div'); back.className = 'modal-back';
     back.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(text)}">
       <p>${esc(text)}</p>
       ${field ? `<textarea rows="4" ${field === 'show' ? 'readonly' : ''}>${esc(value)}</textarea>` : ''}
       <div class="row">${cancel ? `<button class="btn" data-r="no">${esc(cancel)}</button>` : ''}
+        ${alt ? `<button class="btn" data-r="alt">${esc(alt)}</button>` : ''}
         <button class="btn ${danger ? 'danger' : 'primary'}" data-r="yes">${esc(ok)}</button></div></div>`;
     const ta = back.querySelector('textarea');
-    const done = yes => { back.remove(); resolve(yes ? (ta ? ta.value : true) : null); };
-    back.onclick = e => { if (e.target === back) done(false); const r = e.target.closest('[data-r]')?.dataset.r; if (r) done(r === 'yes'); };
-    back.onkeydown = e => { if (e.key === 'Escape') done(false); };
+    // with alt, the answer is which button was pressed; without it, the old true/value/null
+    const done = r => { back.remove(); resolve(alt ? (r || null) : (r === 'yes' ? (ta ? ta.value : true) : null)); };
+    back.onclick = e => { if (e.target === back) return done(null);
+      const r = e.target.closest('[data-r]')?.dataset.r; if (r) done(r === 'no' ? null : r); };
+    back.onkeydown = e => { if (e.key === 'Escape') done(null); };
     document.body.appendChild(back);
     if (ta) { ta.focus(); ta.select(); } else back.querySelector('[data-r=yes]').focus();
   });
@@ -612,6 +649,7 @@ async function showHome(){
       </div>`).join('')}</div>
     <p class="tip">Quizzes are saved in this browser. Use ${shareLabel} or Download to move them to another computer or give them to a friend.</p>` : ''}
     <section id="ready"></section>
+    <p class="credit">Brought to you by <a href="https://www.linkedin.com/in/bganderson/" target="_blank" rel="noopener noreferrer">Brad Anderson</a></p>
   </div>`;
   app.oninput = null;
   app.onclick = e => {
@@ -700,11 +738,30 @@ function showEdit(id, settingsOpen = false){
     <div id="body"></div>
     <details class="bulk"><summary>${board ? 'Paste clues as text' : 'Paste a list of questions'}</summary>
       ${board
-        ? '<p>One clue per line as <code>column | question | answer</code>, for example <code>2 | The largest ocean | Pacific</code>. Clues fill each column from the top. Name a column with <code>2 | Geography</code>. Add a fourth part for a host note.</p>'
-        : '<p>One question per line, like <code>Capital of Peru? | Lima</code>. Add a third part for a host note, and type <code>\\n</code> for a new line.</p>'}
+        ? `<p>One block per clue. <code>#</code> names a category, <code>Q:</code> is the clue and <code>A:</code> the answer. A plain line carries on from the line above, so a, b, c options just go on their own lines.</p>
+           <pre class="fmt"># Ocean Animals
+Q: Which of these is a mammal?
+a) Shark
+b) Dolphin
+c) Tuna
+A: b) Dolphin
+Note: only you see this
+
+Q: The largest animal on Earth
+A: Blue whale</pre>
+           <p>Clues fill each category from the top, and <code>Note:</code> is just for you while hosting. The older <code>column | question | answer</code> lines still work too.</p>`
+        : `<p>One block per question. <code>Q:</code> is the question and <code>A:</code> the answer. A plain line carries on from the line above, so a, b, c options just go on their own lines.</p>
+           <pre class="fmt">Q: Which of these is a mammal?
+a) Shark
+b) Dolphin
+c) Tuna
+A: b) Dolphin
+Note: only you see this</pre>
+           <p><code>Note:</code> is just for you while hosting. The older <code>Capital of Peru? | Lima</code> lines still work too.</p>`}
       <textarea id="bulk" rows="6" aria-label="Text to paste"></textarea>
       <button class="btn" data-act="bulk">${board ? 'Add these clues' : 'Add these questions'}</button>
     </details>
+    <div class="foot-actions"><button class="link muted danger-link" data-act="reset">Start over</button></div>
     <div class="actionbar"><button class="btn primary" data-act="host">Host this quiz</button></div>
   </div>`;
   const saved = document.getElementById('saved');
@@ -733,6 +790,26 @@ function showEdit(id, settingsOpen = false){
     const b = e.target.closest('[data-act]'); if (!b) return;
     switch (b.dataset.act){
       case 'home': clearTimeout(saveT); if (untouched(cur)) removeQuiz(cur.id); else upsert(cur); showHome(); break;
+      case 'reset': {
+        const was = JSON.parse(JSON.stringify({ q: cur.questions, b: cur.board || null }));
+        const undo = () => { cur.questions = was.q; if (was.b) cur.board = was.b; upsert(cur); showEdit(cur.id); toast('Put back'); };
+        const n = clueCount(cur);
+        if (board) modal({ text: n ? `Start over? This board has ${plural(n, 'clue')}. Clearing the clues keeps your categories and point values.`
+              : 'Start over? Clearing the clues keeps your categories and point values.',
+            ok: 'Clear everything', alt: 'Clear clues', danger: true }).then(choice => {
+          if (!choice) return;
+          if (choice === 'alt') cur.board.categories.forEach(c => c.clues = c.clues.map(blankClue));
+          else cur.board = newBoard();
+          upsert(cur); showEdit(cur.id);
+          toast(choice === 'alt' ? 'Clues cleared' : 'Board cleared', { label: 'Undo', run: undo });
+        });
+        else modal({ text: n ? `Clear all ${plural(n, 'question')} and start over?` : 'Start over?', ok: 'Clear', danger: true }).then(y => {
+          if (!y) return;
+          cur.questions = [blankClue()]; upsert(cur); showEdit(cur.id);
+          toast('Questions cleared', { label: 'Undo', run: undo });
+        });
+        break;
+      }
       case 'host': upsert(cur); startHost(cur, () => showEdit(cur.id)); break;
       case 'share': upsert(cur); shareQuiz(cur); break;
       case 'download': downloadQuiz(cur); break;
@@ -750,9 +827,8 @@ function showEdit(id, settingsOpen = false){
       case 'pplus': s.players = clamp(s.players + 1, 1, MAX_PLAYERS); syncOpts(); save(); break;
       case 'bulk': {
         const ta = document.getElementById('bulk');
-        const lines = ta.value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(p => p[0]);
-        const msg = ed.bulk(lines);
-        if (!msg) return toast(board ? 'Nothing to add. Use column | question | answer on each line.' : 'Nothing to add. Use one line per question.');
+        const msg = ed.bulk(ta.value);
+        if (!msg) return toast(board ? 'Nothing to add. Use Q:/A: blocks, or column | question | answer per line.' : 'Nothing to add. Use Q:/A: blocks, or one question per line.');
         ta.value = ''; ed.render(); save(); toast(msg);
         break;
       }
@@ -805,13 +881,42 @@ function listEditor(cur, save){
         }
       }
     },
-    bulk(lines){
-      const added = lines.map(([q, a = '', note = '']) => ({ q: capLines(unescapeNL(q)), a: capLines(unescapeNL(a)), note }));
+    bulk(text){
+      const blocks = parseBlocks(text);
+      const added = blocks
+        ? blocks.map(x => ({ q: capCount(x.q), a: capCount(x.a), note: x.note }))
+        : text.split('\n').map(l => l.split('|').map(x => x.trim())).filter(p => p[0])
+            .map(([q, a = '', note = '']) => ({ q: capLines(unescapeNL(q)), a: capLines(unescapeNL(a)), note }));
       if (!added.length) return '';
       if (qs.length === 1 && !qs[0].q && !qs[0].a) qs.length = 0; // replace the starter blank question
-      qs.push(...added); return `Added ${plural(added.length, 'question')}`;
+      qs.push(...added);
+      return `Added ${plural(added.length, 'question')}` + (blocksTrimmed ? `, ${blocksTrimmed} trimmed to 5 lines` : '');
     },
   };
+}
+// Block paste: "# Category", then "Q:" / "A:" / "Note:". Any plain line after Q: or A: continues it,
+// so a) b) c) options need no escaping. Returns null when the text isn't in this format.
+let blocksTrimmed = 0;                 // how many pasted blocks were longer than MAX_LINES
+const capCount = v => { if (v.split('\n').length > MAX_LINES) blocksTrimmed++; return capLines(v); };
+function parseBlocks(text){
+  blocksTrimmed = 0;
+  const lines = text.split('\n');
+  if (!lines.some(l => /^\s*(#|Q:)/i.test(l))) return null;
+  const out = [];
+  let cat = '', cur = null, field = null;
+  const push = () => { if (cur && cur.q.trim()) out.push(cur); cur = null; field = null; };
+  for (const raw of lines){
+    const line = raw.trim();
+    let m;
+    if ((m = /^#+\s*(.*)$/.exec(line))) { push(); cat = m[1].trim(); continue; }
+    if ((m = /^Q(?:uestion)?\s*[:.]\s*(.*)$/i.exec(line))) { push(); cur = { cat, q: m[1], a: '', note: '' }; field = 'q'; continue; }
+    if ((m = /^A(?:nswer)?\s*[:.]\s*(.*)$/i.exec(line))) { if (cur){ cur.a = m[1]; field = 'a'; } continue; }
+    if ((m = /^(?:N|Note)\s*[:.]\s*(.*)$/i.exec(line))) { if (cur){ cur.note = m[1]; field = 'note'; } continue; }
+    if (!line) continue;                                  // blank lines just separate blocks
+    if (cur && field) cur[field] = cur[field] ? cur[field] + '\n' + line : line;
+  }
+  push();
+  return out;
 }
 function limitLines(t, what = 'Answers', minRows = 1){
   if (t.value.split('\n').length > MAX_LINES) { t.value = capLines(t.value); toast(`${what} can be up to 5 lines.`); }
@@ -828,23 +933,31 @@ function boardEditor(cur, save){
   const addCat = () => B.categories.push({ name: '', clues: B.values.map(blankClue) });
   const render = () => {
     const unit = cur.settings.unit;
+    // the last category and the last row keep no delete control: a board needs at least one of each
+    const cutCat = B.categories.length > 1, cutRow = B.values.length > 1;
     body.innerHTML = `
       <div class="bd-scroll"><div class="bd-grid" style="--cols:${B.categories.length}">
         <div class="bd-corner"><select data-b="unit" aria-label="Value type">
           <option value="$" ${unit === '$' ? 'selected' : ''}>$</option><option value="pts" ${unit === 'pts' ? 'selected' : ''}>Points</option></select></div>
-        ${B.categories.map((c, ci) => `<input class="bd-cat" data-c="${ci}" value="${esc(c.name)}" placeholder="Category ${ci + 1}" aria-label="Category ${ci + 1} name">`).join('')}
+        ${B.categories.map((c, ci) => `<div class="bd-head">
+          <input class="bd-cat" data-c="${ci}" value="${esc(c.name)}" placeholder="Category ${ci + 1}" aria-label="Category ${ci + 1} name">
+          ${cutCat ? `<button class="bd-x" data-act="rmcat" data-c="${ci}" title="Delete this category"
+            aria-label="Delete the ${esc(c.name || 'Category ' + (ci + 1))} category">✕</button>` : ''}
+        </div>`).join('')}
         ${B.values.map((v, r) => `
-          <input class="bd-val" type="number" data-v="${r}" value="${v}" aria-label="Value for row ${r + 1}">
+          <div class="bd-rowhead">
+            <input class="bd-val" type="number" data-v="${r}" value="${v}" aria-label="Value for row ${r + 1}">
+            ${cutRow ? `<button class="bd-x" data-act="rmrow" data-r="${r}" title="Delete this row"
+              aria-label="Delete the ${money(v, cur)} row">✕</button>` : ''}
+          </div>
           ${B.categories.map((c, ci) => { const x = c.clues[r], filled = !!x.q.trim();
             return `<button class="bd-cell ${filled ? 'filled' : ''}" data-act="clue" data-c="${ci}" data-r="${r}"
               aria-label="${esc(c.name || 'Category ' + (ci + 1))} for ${money(v, cur)}: ${filled ? esc(x.q) : 'empty'}">
               <span class="t">${filled ? esc(x.q) : '+ Add clue'}</span></button>`; }).join('')}`).join('')}
       </div></div>
-      <div class="bd-tools">
-        <button class="btn" data-act="addcat" ${B.categories.length >= MAX_CATS ? 'disabled' : ''}>Add category</button>
-        <button class="btn" data-act="rmcat" ${B.categories.length < 2 ? 'disabled' : ''}>Remove last category</button>
-        <button class="btn" data-act="addrow" ${B.values.length >= MAX_ROWS ? 'disabled' : ''}>Add row</button>
-        <button class="btn" data-act="rmrow" ${B.values.length < 2 ? 'disabled' : ''}>Remove last row</button>
+      <div class="bd-add">
+        <button class="btn" data-act="addcat" ${B.categories.length >= MAX_CATS ? 'disabled' : ''}>+ Add category</button>
+        <button class="btn" data-act="addrow" ${B.values.length >= MAX_ROWS ? 'disabled' : ''}>+ Add row</button>
       </div>`;
   };
   const editClue = (ci, r) => {
@@ -887,23 +1000,54 @@ function boardEditor(cur, save){
         case 'addcat': addCat(); render(); save(); [...body.querySelectorAll('.bd-cat')].pop()?.focus(); break;
         case 'addrow': addRow(); render(); save(); break;
         case 'rmcat': {
-          const last = B.categories[B.categories.length - 1];
-          const drop = () => { B.categories.pop(); render(); save(); };
-          if (!catUsed(last)) drop();
-          else modal({ text: `Remove the “${last.name || 'last'}” category and its clues?`, ok: 'Remove', danger: true }).then(y => { if (y) drop(); });
+          const ci = +b.dataset.c, c = B.categories[ci], name = c.name || `Category ${ci + 1}`;
+          const drop = () => {
+            const gone = B.categories.splice(ci, 1)[0];
+            render(); save();
+            toast(`“${name}” removed`, { label: 'Undo', run(){ B.categories.splice(ci, 0, gone); render(); save(); } });
+          };
+          if (!catUsed(c)) drop();
+          else modal({ text: `Delete “${name}” and its clues?`, ok: 'Delete', danger: true }).then(y => { if (y) drop(); });
           break;
         }
         case 'rmrow': {
-          const r = B.values.length - 1;
-          const drop = () => { B.values.pop(); B.categories.forEach(c => c.clues.pop()); render(); save(); };
+          const r = +b.dataset.r, label = money(B.values[r], cur);
+          const drop = () => {
+            const val = B.values.splice(r, 1)[0], clues = B.categories.map(c => c.clues.splice(r, 1)[0]);
+            render(); save();
+            toast(`${label} row removed`, { label: 'Undo', run(){
+              B.values.splice(r, 0, val); B.categories.forEach((c, i) => c.clues.splice(r, 0, clues[i])); render(); save(); } });
+          };
           if (!rowUsed(r)) drop();
-          else modal({ text: `Remove the ${money(B.values[r], cur)} row and its clues?`, ok: 'Remove', danger: true }).then(y => { if (y) drop(); });
+          else modal({ text: `Delete the ${label} row and its clues?`, ok: 'Delete', danger: true }).then(y => { if (y) drop(); });
           break;
         }
       }
     },
-    bulk(lines){
-      let clues = 0, names = 0;
+    bulk(text){
+      let clues = 0, names = 0, skipped = 0;
+      const blocks = parseBlocks(text);
+      if (blocks){
+        for (const bl of blocks){
+          let c;
+          if (bl.cat){
+            c = B.categories.find(x => x.name.trim().toLowerCase() === bl.cat.toLowerCase());
+            if (!c) c = B.categories.find(x => !x.name.trim());          // fill a blank column first
+            if (!c && B.categories.length < MAX_CATS){ addCat(); c = B.categories[B.categories.length - 1]; }
+            if (!c){ skipped++; continue; }        // board is full: never rename a category out from under its clues
+            if (c.name.trim().toLowerCase() !== bl.cat.toLowerCase()){ c.name = bl.cat; names++; }
+          } else c = B.categories[0];
+          let r = c.clues.findIndex(x => !x.q && !x.a);
+          if (r < 0){ if (B.values.length >= MAX_ROWS){ skipped++; continue; } addRow(); r = c.clues.length - 1; }
+          c.clues[r] = { q: capCount(bl.q), a: capCount(bl.a), note: bl.note };
+          clues++;
+        }
+        if (!clues && !names) return skipped ? `No room left: ${plural(skipped, 'clue')} skipped` : '';
+        return [clues && `Added ${plural(clues, 'clue')}`, names && `named ${plural(names, 'category', 'categories')}`,
+          blocksTrimmed && `${blocksTrimmed} trimmed to 5 lines`,
+          skipped && `${plural(skipped, 'clue')} skipped, no room left`].filter(Boolean).join(', ');
+      }
+      const lines = text.split('\n').map(l => l.split('|').map(x => x.trim())).filter(p => p[0]);
       for (const parts of lines){
         const col = parseInt(parts[0], 10);
         if (!Number.isFinite(col) || col < 1 || col > MAX_CATS || parts.length < 2 || !parts[1]) continue;
@@ -911,12 +1055,13 @@ function boardEditor(cur, save){
         const c = B.categories[col - 1];
         if (parts.length === 2) { c.name = parts[1]; names++; continue; }
         let r = c.clues.findIndex(x => !x.q && !x.a);
-        if (r < 0) { if (B.values.length >= MAX_ROWS) continue; addRow(); r = c.clues.length - 1; }
+        if (r < 0) { if (B.values.length >= MAX_ROWS){ skipped++; continue; } addRow(); r = c.clues.length - 1; }
         c.clues[r] = { q: capLines(unescapeNL(parts[1])), a: capLines(unescapeNL(parts[2])), note: parts[3] || '' };
         clues++;
       }
-      if (!clues && !names) return '';
-      return [clues && `Added ${plural(clues, 'clue')}`, names && `named ${plural(names, 'category', 'categories')}`].filter(Boolean).join(', ');
+      if (!clues && !names) return skipped ? `No room left: ${plural(skipped, 'clue')} skipped` : '';
+      return [clues && `Added ${plural(clues, 'clue')}`, names && `named ${plural(names, 'category', 'categories')}`,
+        skipped && `${plural(skipped, 'clue')} skipped, no room left`].filter(Boolean).join(', ');
     },
   };
 }
@@ -976,7 +1121,9 @@ function showHost(quiz, onExit){
       </div>` : ''}
     </div>
     <main class="stage-main" id="stageMain" aria-live="polite"></main>
-    <div><div class="controls" id="controls"></div><div class="keys" id="keys"></div></div>
+    <div><div class="controls" id="controls"></div>
+      <div class="hintrow"><span></span><div class="keys" id="keys"></div>
+        <a class="stage-credit" href="https://www.linkedin.com/in/bganderson/" target="_blank" rel="noopener noreferrer">Brought to you by Brad Anderson</a></div></div>
     ${s.scoreOn ? '<div class="roster" id="roster" aria-label="Players"></div>' : '<div></div>'}
   </div>`;
   app.oninput = e => { if (e.target.id === 'tlen') { H.len = H.left = +e.target.value; stopTimer(); renderClock(); } };
@@ -1023,7 +1170,7 @@ function renderStage(){
   const main = document.getElementById('stageMain');
   main.classList.toggle('is-board', H.board && H.screen === 'board');
   const out = H.board ? renderBoardStage(main) : renderListStage(main);
-  requestAnimationFrame(fitStage);
+  requestAnimationFrame(() => { fitStage(); fitBoard(); });
   return out;
 }
 // a tall clue (or a long leaderboard) shrinks to fit rather than scrolling off a shared screen
@@ -1040,7 +1187,47 @@ function fitStage(){
     main.style.setProperty('--fit', fit);
   }
 }
-const refit = () => { if (view === 'host') fitStage(); };
+// point values are sized from the real tile, so eight categories or five-figure amounts still fit
+function fitBoard(){
+  const grid = document.querySelector('.grid');
+  if (!grid) return;
+  grid.style.removeProperty('--tilefs');
+  grid.style.removeProperty('--catfs');
+  const range = document.createRange();
+  const textW = el => { range.selectNodeContents(el); return range.getBoundingClientRect().width; };
+  const room = el => { const cs = getComputedStyle(el);
+    return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2; };
+  const spills = el => textW(el) > room(el) || el.scrollHeight > el.clientHeight + 1;
+  const tiles = [...grid.querySelectorAll('.tile')];
+  if (tiles.length){
+    const base = parseFloat(getComputedStyle(tiles[0]).fontSize);
+    const widest = Math.max(...tiles.map(textW));
+    // text width scales with font size, so one calculation lands it; the loop just covers rounding
+    // 0.94 keeps the widest amount off the tile edges instead of touching them
+    let size = Math.min(base, room(tiles[0]) * 0.94 / widest * base, (tiles[0].clientHeight - 6) / 1.05);
+    grid.style.setProperty('--tilefs', Math.max(9, size) + 'px');
+    for (let k = 0; k < 6 && size > 9 && tiles.some(spills); k++){
+      size = Math.round(size * 0.94 * 10) / 10;
+      grid.style.setProperty('--tilefs', size + 'px');
+    }
+  }
+  const cats = [...grid.querySelectorAll('.cat')];
+  if (cats.length){
+    // category names wrap onto more lines as they shrink, so step down until each header fits
+    // the header row grows to fit its names; shrink the text only once it would crowd out the tiles
+    const cap = grid.clientHeight * 0.26;
+    const catSpills = c => { const cs = getComputedStyle(c);
+      return textW(c) > c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1
+        || c.scrollHeight > c.clientHeight + 1; };
+    const crowds = () => cats[0].offsetHeight > cap || cats.some(catSpills);
+    let size = parseFloat(getComputedStyle(cats[0]).fontSize);
+    for (let k = 0; k < 16 && size > 6 && crowds(); k++){
+      size = Math.round(size * 0.92 * 10) / 10;
+      grid.style.setProperty('--catfs', size + 'px');
+    }
+  }
+}
+const refit = () => { if (view === 'host') { fitStage(); fitBoard(); } };
 addEventListener('resize', refit);
 document.fonts?.ready.then(refit);   // webfonts land late on a first visit and change the height
 function renderListStage(main){
